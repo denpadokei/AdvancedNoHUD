@@ -1,4 +1,4 @@
-using AdvancedNoHUD.Configuration;
+﻿using AdvancedNoHUD.Configuration;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -22,11 +22,8 @@ namespace AdvancedNoHUD
         private IAudioTimeSource _audioTimeSource;
         private float _startTime = 0f;
         private WaitWhile _waitWhile;
-        private static readonly int s_hiddenHudLayer = 23;
-        private static readonly int s_normalHudLayer = 5;
         private bool _found = false;
 
-        //private readonly Camera LIVCam;
         private GameObject _hud;
 
         [Inject]
