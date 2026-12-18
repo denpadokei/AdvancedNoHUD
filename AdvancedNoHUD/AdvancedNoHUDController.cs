@@ -1,4 +1,4 @@
-﻿using AdvancedNoHUD.Configuration;
+using AdvancedNoHUD.Configuration;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -195,10 +195,10 @@ namespace AdvancedNoHUD
                         continue;
                     }
 
-                    var x = cam.GetComponent<LIV.SDK.Unity.LIV>();
+                    var x = cam.GetComponent("LIV");
 
                     if (x != null) {
-                        x.spectatorLayerMask = s_hiddenHudLayer;
+                        x.GetType().GetProperty("spectatorLayerMask")?.SetValue(x, s_hiddenHudLayer);
                     }
                 }
                 else {
