@@ -1,4 +1,4 @@
-using AdvancedNoHUD.UI;
+﻿using AdvancedNoHUD.UI;
 using AdvancedNoHUD.UI.ViewControllers;
 using Zenject;
 

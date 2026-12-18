@@ -1,4 +1,4 @@
-using AdvancedNoHUD.UI.ViewControllers;
+﻿using AdvancedNoHUD.UI.ViewControllers;
 using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.MenuButtons;
 using HMUI;

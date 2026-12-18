@@ -1,4 +1,4 @@
-
+﻿
 using IPA.Config.Stores;
 using IPA.Config.Stores.Attributes;
 using System.Runtime.CompilerServices;

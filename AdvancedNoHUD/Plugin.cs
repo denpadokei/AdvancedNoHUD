@@ -1,4 +1,4 @@
-using AdvancedNoHUD.Installers;
+﻿using AdvancedNoHUD.Installers;
 using IPA;
 using IPA.Config.Stores;
 using SiraUtil.Zenject;
