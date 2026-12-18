@@ -1,4 +1,4 @@
-﻿using AdvancedNoHUD.UI.ViewControllers;
+using AdvancedNoHUD.UI.ViewControllers;
 using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.MenuButtons;
 using HMUI;
@@ -11,14 +11,12 @@ namespace AdvancedNoHUD.UI
     {
         private GameplayViewController _gameplayViewController;
         private PauseViewController _pauseViewController;
-        private LIVViewController _livViewController;
 
         [Inject]
-        public void Constractor(GameplayViewController gameplayViewController, PauseViewController pauseViewController, LIVViewController livViewController)
+        public void Constractor(GameplayViewController gameplayViewController, PauseViewController pauseViewController)
         {
             this._gameplayViewController = gameplayViewController;
             this._pauseViewController = pauseViewController;
-            this._livViewController = livViewController;
         }
 
         protected override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
@@ -27,7 +25,7 @@ namespace AdvancedNoHUD.UI
                 if (firstActivation) {
                     this.SetTitle("HUD Settings");
                     this.showBackButton = true;
-                    this.ProvideInitialViewControllers(this._gameplayViewController, this._pauseViewController, this._livViewController);
+                    this.ProvideInitialViewControllers(this._gameplayViewController, this._pauseViewController);
                     //this.ProvideInitialViewControllers(this._gameplayViewController, this._pauseViewController);
                 }
             }
@@ -41,7 +39,6 @@ namespace AdvancedNoHUD.UI
             BeatSaberUI.MainFlowCoordinator.DismissFlowCoordinator(this);
             this._gameplayViewController.Apply();
             this._pauseViewController.Apply();
-            this._livViewController.Apply();
         }
         public void Initialize()
         {
@@ -51,7 +48,7 @@ namespace AdvancedNoHUD.UI
 
         public void ShowFlow()
         {
-            if (this._gameplayViewController == null || this._pauseViewController == null || this._livViewController == null) {
+            if (this._gameplayViewController == null || this._pauseViewController == null) {
                 return;
             }
             BeatSaberUI.MainFlowCoordinator.PresentFlowCoordinator(this);

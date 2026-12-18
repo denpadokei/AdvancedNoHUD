@@ -1,4 +1,4 @@
-﻿using AdvancedNoHUD.Installers;
+using AdvancedNoHUD.Installers;
 using IPA;
 using IPA.Config.Stores;
 using SiraUtil.Zenject;
@@ -8,7 +8,6 @@ namespace AdvancedNoHUD
 {
     public enum WhereHUD
     {
-        LIV = 1,
         HMD = 2,
         Pause = 3
     }

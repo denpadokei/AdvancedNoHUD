@@ -1,4 +1,4 @@
-﻿
+
 using IPA.Config.Stores;
 using IPA.Config.Stores.Attributes;
 using System.Runtime.CompilerServices;
@@ -11,8 +11,6 @@ namespace AdvancedNoHUD.Configuration
         public static PluginConfig Instance { get; set; }
         [NonNullable]
         public virtual LocationPreset HMD { get; set; } = new LocationPreset(WhereHUD.HMD, new HudElements(), false);
-        [NonNullable]
-        public virtual LocationPreset LIV { get; set; } = new LocationPreset(WhereHUD.LIV, new HudElements(), false);
         [NonNullable]
         public virtual LocationPreset Pause { get; set; } = new LocationPreset(WhereHUD.Pause, new HudElements(), false);
 
