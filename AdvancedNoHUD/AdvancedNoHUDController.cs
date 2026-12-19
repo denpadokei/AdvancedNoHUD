@@ -22,11 +22,8 @@ namespace AdvancedNoHUD
         private IAudioTimeSource _audioTimeSource;
         private float _startTime = 0f;
         private WaitWhile _waitWhile;
-        private static readonly int s_hiddenHudLayer = 23;
-        private static readonly int s_normalHudLayer = 5;
         private bool _found = false;
 
-        //private readonly Camera LIVCam;
         private GameObject _hud;
 
         [Inject]
@@ -162,49 +159,6 @@ namespace AdvancedNoHUD
                 return false;
             }
             return true;
-        }
-        public void HideInLiv()
-        {
-            var elements = PluginConfig.Instance.LIV.Elements;
-
-            this._combo.layer = !elements.Combo ? 23 : 5;
-
-            this._score.layer = !elements.Score ? 23 : 5;
-
-            this._rank.layer = !elements.Rank ? 23 : 5;
-
-            this._multiplier.layer = !elements.Multiplier ? 23 : 5;
-
-            this._progress.layer = !elements.Progress ? 23 : 5;
-
-            this._health.layer = !elements.EnargyBar ? 23 : 5;
-
-        }
-        public void FindLivCamera()
-        {
-            int hudToggle(int flag, bool show = true)
-            {
-                return show ? flag | (1 << s_hiddenHudLayer) : flag & ~(1 << s_hiddenHudLayer);
-            }
-
-            foreach (var cam in Resources.FindObjectsOfTypeAll<Camera>()) {
-                if (cam.name == "MainCamera") {
-                    cam.cullingMask = hudToggle(cam.cullingMask, false);
-
-                    if (cam.name != "MainCamera") {
-                        continue;
-                    }
-
-                    var x = cam.GetComponent<LIV.SDK.Unity.LIV>();
-
-                    if (x != null) {
-                        x.spectatorLayerMask = s_hiddenHudLayer;
-                    }
-                }
-                else {
-                    cam.cullingMask = hudToggle(cam.cullingMask, (cam.cullingMask & (1 << s_normalHudLayer)) != 0);
-                }
-            }
         }
 
         /// <summary>

@@ -8,7 +8,6 @@ namespace AdvancedNoHUD
 {
     public enum WhereHUD
     {
-        LIV = 1,
         HMD = 2,
         Pause = 3
     }
